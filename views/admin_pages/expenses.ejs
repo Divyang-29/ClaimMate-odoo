@@ -1,0 +1,94 @@
+<%- include("../includes/navbar.ejs") %>
+
+
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <h1>Create Approval Rule</h1>
+    <form action="/approval-rules" method="post" class="needs-validation" novalidate>
+      
+      <!-- 1. Approval Rule Form -->
+      <div class="card mb-3">
+        <div class="card-header">Approval Rule Details</div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label for="user" class="form-label">User</label>
+            <input type="text" class="form-control" id="user" name="user" placeholder="Enter username (e.g. marc)" required>
+          </div>
+          <div class="mb-3">
+            <label for="description" class="form-label">Description about rules</label>
+            <textarea class="form-control" id="description" name="description" rows="3" placeholder="Approval rule for miscellaneous expenses"></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="manager" class="form-label">Manager</label>
+            <select class="form-select" id="manager" name="manager" required>
+              <option value="" disabled selected>Select manager</option>
+              <option value="divyang">Divyang</option>
+              <option value="john">John</option>
+              <option value="andreas">Andreas</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Approvers and Approval Sequence -->
+      <div class="card mb-3">
+        <div class="card-header">Approvers & Sequence</div>
+        <div class="card-body">
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="isManagerApprover" name="isManagerApprover">
+            <label class="form-check-label" for="isManagerApprover">
+              Is manager an approver?
+            </label>
+          </div>
+
+          <div id="approversList">
+            <label class="form-label">Approvers List</label>
+            <div class="input-group mb-2">
+              <input type="text" class="form-control" name="approvers[]" placeholder="Enter approver name">
+              <div class="input-group-text">
+                <input type="checkbox" name="required[]" value="true"> Required
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary mb-3" onclick="addApprover()">+ Add Approver</button>
+
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="approversSequence" name="approversSequence">
+            <label class="form-check-label" for="approversSequence">
+              Approvers Sequence (one by one)
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Conditional Approval -->
+      <div class="card mb-3">
+        <div class="card-header">Conditional Approval</div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label for="minApproval" class="form-label">Minimum Approval Percentage</label>
+            <input type="number" class="form-control" id="minApproval" name="minApproval" placeholder="Enter % (e.g. 60)">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-success">Save Rule</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Add more approvers dynamically
+  function addApprover() {
+    const container = document.getElementById('approversList');
+    const div = document.createElement('div');
+    div.classList.add('input-group', 'mb-2');
+    div.innerHTML = `
+      <input type="text" class="form-control" name="approvers[]" placeholder="Enter approver name">
+      <div class="input-group-text">
+        <input type="checkbox" name="required[]" value="true"> Required
+      </div>
+    `;
+    container.appendChild(div);
+  }
+</script>

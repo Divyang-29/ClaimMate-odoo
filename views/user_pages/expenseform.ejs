@@ -1,0 +1,102 @@
+<%- include("../includes/navbar.ejs") %>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h3>New Expense Submission</h3>
+            <div class="card p-4">
+                <form method="POST" action="/expenseform">
+                    <div class="d-flex justify-content-between mb-4">
+                        <button type="button" class="btn btn-outline-secondary">
+                            <i class="bi bi-upload"></i> Attach Receipt
+                        </button>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <input type="text" class="form-control" id="description" name="description" placeholder="e.g., Restaurant bill for client lunch">
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="expenseDate" class="form-label">Expense Date</label>
+                            <input type="date" class="form-control" id="expenseDate" name="expenseDate">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="category" class="form-label">Category</label>
+                            <select class="form-select" id="category" name="category">
+                                <option selected>Food</option>
+                                <option>Travel</option>
+                                <option>Office Supplies</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">Amount</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+                            <input type="number" class="form-control" id="amount" name="amount" placeholder="0.00">
+                            <select class="form-select" id="currency" name="currency" style="max-width: 100px;">
+                                <option selected>INR</option>
+                                <option>USD</option>
+                                <option>EUR</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-2" id="convertedAmount"></div>
+
+                    <div class="mb-3">
+                        <label for="remarks" class="form-label">Remarks</label>
+                        <textarea class="form-control" id="remarks" name="remarks" rows="3"></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const amountInput = document.getElementById("amount");
+const currencySelect = document.getElementById("currency");
+const convertedDisplay = document.getElementById("convertedAmount");
+const apiKey = "0cf96ddf142c5ea56a27545b";
+
+// Function to fetch conversion rates and update amount
+async function convertAmount() {
+    const amount = parseFloat(amountInput.value);
+    const targetCurrency = currencySelect.value;
+
+    if (!amount || !targetCurrency) {
+        convertedDisplay.textContent = "";
+        return;
+    }
+
+    try {
+        const response = await fetch(`https://v6.exchangerate-api.com/v6/${apiKey}/latest/INR`);
+        const data = await response.json();
+        const rate = data.conversion_rates[targetCurrency];
+        const converted = amount * rate;
+
+        const symbol = targetCurrency === "INR" ? "₹" : targetCurrency === "USD" ? "$" : "€";
+        convertedDisplay.textContent = `Amount in ${targetCurrency}: ${symbol}${converted.toFixed(2)}`;
+    } catch (err) {
+        console.error("Currency conversion error:", err);
+        convertedDisplay.textContent = "Conversion error";
+    }
+}
+
+amountInput.addEventListener("input", convertAmount);
+currencySelect.addEventListener("change", convertAmount);
+</script>

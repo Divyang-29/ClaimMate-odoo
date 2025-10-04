@@ -1,0 +1,48 @@
+<% layout("/layouts/boilerplate")%>
+
+    <body class="login-body">
+        <div class="row mt-3">
+            <div class="col-6 offset-3 signup-card">
+                <img src="/assets/logo.png" alt="logo" class="img-fluid">
+                <h3 class="signup-heading">Signup on ClaimMate for admin</h3>
+                <form action="/signup" method="post" class="needs-validation signup-form" novalidate>
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                        <div class="valid-feedback">Looks good!</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                        <div class="invalid-feedback">Please enter a valid email.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                        <div class="invalid-feedback">Please enter a password.</div>
+                        <hr>
+                    </div>
+                    <h5>Add new Company</h5>
+                    <div class="mb-3">
+                        <label for="company" class="form-label">Company Name</label>
+                        <input type="text" class="form-control" id="company" name="company" required>
+                        <div class="invalid-feedback">Please enter a valid company name.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="inputState" class="form-label">Country</label>
+                        <select id="inputState" name="country" class="form-select">
+                            <option value="" selected disabled>Choose...</option>
+                            <% countries.forEach(c=> { %>
+                                <option value="<%= c.code %>">
+                                    <%= c.flag %>
+                                        <%= c.name %>
+                                </option>
+                                <% }) %>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-success">Signup</button>
+                </form>
+            </div>
+        </div>
+    </body>

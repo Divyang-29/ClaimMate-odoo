@@ -1,0 +1,108 @@
+html, body {
+    height: 97%;
+    margin: 0;
+    padding: 0;
+}
+
+a{
+    text-decoration: none;
+}
+
+a:hover{
+    text-decoration: underline;
+}
+
+.login-container{
+    position: relative;
+    left: 100px;
+    top: 50px;
+}
+
+.login-card{
+    height: 600px;
+    /* border: 1px solid black; */
+    width: 400px;
+    align-content: center;
+    box-shadow: 0px 0px 10px #000;
+}
+
+.login-card img{
+    height: 200px;
+    position: relative;
+    top: -90px;
+    left: 85px;
+}
+
+#login-heading{
+    position: relative;
+    bottom: 100px;
+    left: 120px;
+}
+
+.login-inputs{
+    position: relative;
+    bottom: 85px;
+}
+
+.login-body{
+background-image: url(/assets/background.jpg);
+    background-size: cover;      
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.login-links{
+   position: relative;
+   bottom: 70px;
+}
+
+.login-btn{
+    width: 375px;
+    position: relative;
+    bottom: 80px;
+}
+
+/* Signup  */
+.signup-card{
+    height: 700px;
+    /* border: 1px solid black; */
+    width: 500px;
+    align-content: center;
+    box-shadow: 0px 0px 10px #000;
+}
+
+.signup-heading{
+    position: relative;
+    left: 45px;
+    bottom: 40px;
+}
+
+.signup-form{
+    position:relative;
+    bottom: 35px;
+}
+.signup-card img{
+    height: 150px;
+    position: relative;
+    left: 160px;
+    bottom:20px ;
+}
+
+.navbar {
+    height: 60px; /* fix the navbar height */
+}
+
+.navbar-logo {
+    height: 80px; /* desired logo height */
+    max-height: 100%; /* don’t exceed navbar height */
+}
+
+/* User Page */
+.user-container{
+    margin-top: 20px;
+    margin-left: 20px;
+}
+.rule-container{
+    margin-left: 50px;
+    margin-top: 30px;
+}

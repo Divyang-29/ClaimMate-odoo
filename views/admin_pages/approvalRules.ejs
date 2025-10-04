@@ -1,0 +1,15 @@
+<%- include("../includes/navbar.ejs") %>
+<div class="rule-container">
+<h1>Approval Rules</h1>
+<a href="/expenses" class="btn btn-success">Add New Rule</a>
+
+<ul>
+  <% rules.forEach(rule => { %>
+    <li>
+      <strong>User:</strong> <%= rule.user %> |
+      <strong>Manager:</strong> <%= rule.manager %> |
+      <strong>Approvers:</strong> <%= rule.approvers.join(", ") %>
+    </li>
+  <% }) %>
+</ul>
+</div>
